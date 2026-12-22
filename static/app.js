@@ -1,7 +1,7 @@
 const chatContent=document.getElementById("chat-content");
 const chatForm=document.getElementById("chat-form");
 const chatInput=document.getElementById("chat-input");
-const sendButton=chatForm.querySelector('button[type="submit"]');
+const sendButton=chatForm.querySelector("button");
 const history=[];
 let isSending=false, questionIndex=0, score=0;
 
