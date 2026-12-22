@@ -1,17 +1,27 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/static/styles.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="/static/styles.css">
+  <title>English consultation assistant</title>
+</head>
 <body class="widget-page">
   <div class="chat-shell">
-    <header class="chat-header"><div class="assistant-avatar">W</div><div><strong>Your English Consultant</strong><small><span class="online-dot"></span> Here to help you take the next step</small></div><span class="header-spark">✳</span></header>
-    <div class="chat-content" id="chat-content">
+    <header class="chat-header">
+      <div class="assistant-avatar" aria-hidden="true">W</div>
+      <div><strong>Your English Consultant</strong><small><span class="online-dot"></span> Here to help you take the next step</small></div>
+      <span class="header-spark" aria-hidden="true">✳</span>
+    </header>
+    <div class="chat-content" id="chat-content" role="log" aria-live="polite" aria-relevant="additions">
       <div class="day-label">YOUR PERSONAL CONSULTATION</div>
-      <div class="message assistant"><div class="message-avatar">W</div><div class="bubble">Hello! I'm your English consultant. I'd like to understand your goals and help you find the right next step. <br><br>First, what brings you here today?</div></div>
-      <div class="quick-replies"><button data-send="I need English for my career">Career</button><button data-send="I need English for my studies">Studies</button><button data-send="I want to improve my everyday English">Everyday English</button></div>
+      <div class="message assistant"><div class="message-avatar" aria-hidden="true">W</div><div class="bubble">Hello! I'm your English consultation assistant. I can help you explore your goals, understand the learning options and try a short English check.<br><br>First, what brings you here today?</div></div>
+      <div class="quick-replies"><button type="button" data-send="I need English for my career">Career</button><button type="button" data-send="I need English for my studies">Studies</button><button type="button" data-send="I want to improve my everyday English">Everyday English</button></div>
     </div>
-    <div class="chat-tools"><button id="assessment-button" class="assessment-link"><span>✳</span> Start English check</button><span class="secure-note">A short guided experience</span></div>
-    <form id="chat-form" class="chat-input"><input id="chat-input" autocomplete="off" placeholder="Write your message..." aria-label="Your message"><button aria-label="Send message">➤</button></form>
-    <div class="chat-disclaimer">Concept demo · English level feedback is indicative, not a certificate.</div>
+    <div class="chat-tools"><button type="button" id="assessment-button" class="assessment-link"><span>✳</span> Take the short English check</button><span class="secure-note">About 2 minutes</span></div>
+    <form id="chat-form" class="chat-input"><input id="chat-input" autocomplete="off" placeholder="Write your message..." aria-label="Your message" maxlength="1200"><button aria-label="Send message">➤</button></form>
+    <div class="chat-disclaimer">Concept demo · Results are indicative and are not a CEFR certificate.</div>
   </div>
   <script src="/static/app.js"></script>
 </body>
