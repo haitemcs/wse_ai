@@ -1,39 +1,56 @@
-# WSE AI Consultant — Concept Prototype
+# AI English Consultant — Concept Prototype
 
-A local, video-ready demonstration of an AI English consultation experience designed to be embedded into a language school's website.
+A local prototype of an AI-powered English-learning consultant designed to demonstrate an embeddable language-school website assistant.
 
 > Independent concept prototype. Not an official Wall Street English product or service. Use of brand assets requires permission.
 
-## Run locally
+## Requirements
+- Python 3.10+
+- An OpenAI API key with API access and billing enabled
 
-1. Install Python 3.10+.
-2. Create and activate a virtual environment.
-3. Install dependencies: `pip install -r requirements.txt`
-4. Copy `.env.example` to `.env` and optionally add your OpenAI API key.
-5. Start: `uvicorn app.main:app --reload`
-6. Open http://127.0.0.1:8000
+## Run locally (Windows PowerShell)
+```powershell
+git clone https://github.com/haitemcs/wse_ai.git
+cd wse_ai
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+```
 
-Without an API key, the demo uses a local guided conversation so the video walkthrough still works. With a key, the consultant uses the OpenAI API. Never put the API key in browser JavaScript or commit your .env file.
+Open `.env` and add your key:
+```env
+OPENAI_API_KEY=your_real_api_key_here
+OPENAI_MODEL=gpt-4o-mini
+```
 
-## Demo flow
+Start the server:
+```powershell
+uvicorn app.main:app --reload
+```
+Open http://127.0.0.1:8000.
 
-- Visitor opens the website-style preview.
-- Floating consultant asks about their goals, work/studies and learning preferences.
-- Visitor can start a short English check inside the chat.
-- The prototype gives an indicative result and learning recommendation.
-- Visitor can submit a sample consultation request.
+**Live AI requires a valid API key.** There is no scripted chatbot fallback. If the key is missing or the provider request fails, the interface displays an explicit error. Never put the API key in browser JavaScript or commit your `.env` file.
 
-The assessment is a demonstration only, not a validated CEFR examination or certificate. Listening and speaking are not formally measured in this text-only prototype.
+## AI consultant
+- Uses a real OpenAI model through the Python backend.
+- Uses conversation history for multi-turn context.
+- Asks one relevant question at a time and avoids repeating known details.
+- Explores work/studies, English use cases, goals, confidence, challenges, deadlines and learning preferences.
+- Makes grounded suggestions and never invents school prices, locations, schedules or availability.
 
-## Embedding concept
+## Assessment and consultation
+The eight-question grammar, vocabulary and communication check is an indicative demo, not a validated CEFR test or certificate. It does not formally measure listening, speaking or writing.
 
-The included `widget-loader.js` demonstrates how a host website could load the assistant in an iframe. In a real deployment, host domains, security headers, privacy notices, consent, CRM integration and accessibility would need to be configured with the client.
+The consultation form is demo-only: it does not store personal data or send a lead to the school. Production requires consent, secure storage, retention rules and an agreed CRM integration.
 
-## Project structure
+## Embedding
+`widget-loader.js` demonstrates loading the assistant in an iframe. A real integration needs approved brand assets, host-domain configuration, security headers, privacy notices, accessibility review and CRM integration.
 
-- `app/main.py` — FastAPI routes and optional AI integration
-- `static/index.html` — school-site preview
-- `static/widget.html` — embedded assistant interface
-- `static/styles.css` — visual styling
-- `static/app.js` — consultation and assessment interactions
-- `widget-loader.js` — host-site embed loader
+## Structure
+- `app/main.py` — FastAPI backend and live OpenAI integration
+- `static/index.html` — website preview
+- `static/widget.html` — embedded assistant
+- `static/styles.css` — styling
+- `static/app.js` — chat and assessment
+- `widget-loader.js` — embed loader
